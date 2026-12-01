@@ -282,7 +282,22 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
 #mbody .md-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0 16px;border-bottom:1px solid var(--gray-2);z-index:1}
 #mbody .md-download{border:0;border-radius:10px;background:var(--navy-700);color:white;font-size:16px;font-weight:700;padding:10px 18px}
 #mbody .md-download:hover,#mbody .md-download:focus-visible{background:var(--navy-950)}
-#mbody .md-preview{margin-top:16px;padding:20px;background:var(--paper);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font:inherit;line-height:1.75;text-wrap:initial}
+#mbody .md-preview{margin:16px 0 0;padding:4px 8px 16px;font:inherit;line-height:1.75;overflow-wrap:anywhere}
+#mbody .md-preview h1{font-size:28px;color:var(--navy-800);margin:12px 0 20px}
+#mbody .md-preview h2{font-size:23px;color:var(--navy-700);margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ice)}
+#mbody .md-preview h2:first-child{margin-top:0}
+#mbody .md-preview h3{font-size:19px;color:var(--navy-700);margin:20px 0 8px}
+#mbody .md-preview p{margin:10px 0}
+#mbody .md-code-card{position:relative;background:var(--paper);border:1px solid var(--gray-2);border-radius:12px;margin:12px 0 22px;padding:48px 20px 20px}
+#mbody .md-code-card pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font:inherit;line-height:1.8;text-wrap:initial}
+#mbody .md-code-card code{font:inherit;background:none;padding:0}
+#mbody .md-copy{position:absolute;right:14px;top:12px;border:1px solid var(--gray-2);border-radius:8px;background:white;color:var(--navy-700);padding:6px 12px;font-weight:700}
+#mbody .md-preview p code{background:var(--ice);border-radius:4px;padding:2px 5px}
+#mbody .md-table-wrap{overflow-x:auto}
+#mbody .md-task{list-style:none}
+#mbody .md-task input{margin-right:9px}
+#mbody .md-preview blockquote{border-left:4px solid var(--amber);padding-left:14px;color:var(--muted)}
+#mbody .md-preview hr{border:0;border-top:1px solid var(--gray-2);margin:22px 0}
 </style>
 </head>
 <body>
@@ -1905,6 +1920,46 @@ function downloadFile(f){
   const url=URL.createObjectURL(new Blob([fileBytes(f)],{type:f.mime}));
   const a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+/* Markdown preview: render with DOM nodes, never inject raw HTML. */
+function renderMarkdown(text){
+  const root=document.createElement('article');root.className='md-preview';
+  const lines=text.replace(/\r\n?/g,'\n').split('\n');
+  const add=(tag,parent,value)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;parent.appendChild(el);return el;};
+  function inline(parent,str){
+    const re=/(\*\*([^*]+)\*\*|(?<![\w가-힣])__([^_]+)__(?![\w가-힣])|\x60([^\x60]+)\x60|\*([^*]+)\*|(?<![\w가-힣])_([^_]+)_(?![\w가-힣]))/g;
+    let pos=0;for(const m of str.matchAll(re)){
+      parent.append(document.createTextNode(str.slice(pos,m.index)));
+      add(m[2]||m[3]?'strong':m[4]?'code':'em',parent,m[2]||m[3]||m[4]||m[5]||m[6]);pos=m.index+m[0].length;
+    }parent.append(document.createTextNode(str.slice(pos)));
+  }
+  const cells=line=>line.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+  const isTable=(i)=>lines[i].trim().startsWith('|')&&i+1<lines.length&&cells(lines[i+1]).every(x=>/^:?-{3,}:?$/.test(x));
+  const heading=/^(#{1,6})\s+(.+)$/,list=/^\s*(?:([-+*])|(\d+)\.)\s+(.+)$/,fence=/^\s*\x60{3,}/;
+  for(let i=0;i<lines.length;){
+    const line=lines[i];if(!line.trim()){i++;continue;}
+    if(fence.test(line)){
+      const block=[];i++;while(i<lines.length&&!fence.test(lines[i]))block.push(lines[i++]);if(i<lines.length)i++;
+      const card=add('div',root);card.className='md-code-card';
+      const btn=add('button',card,'프롬프트 복사');btn.type='button';btn.className='md-copy';
+      const value=block.join('\n');btn.onclick=()=>copyText(value).then(()=>{btn.textContent='복사됨';setTimeout(()=>btn.textContent='프롬프트 복사',1500);});
+      add('code',add('pre',card),value);continue;
+    }
+    const title=line.match(heading);if(title){inline(add('h'+title[1].length,root),title[2]);i++;continue;}
+    if(isTable(i)){
+      const wrap=add('div',root);wrap.className='md-table-wrap';const table=add('table',wrap),head=add('tr',add('thead',table));
+      cells(line).forEach(c=>inline(add('th',head),c));i+=2;const tbody=add('tbody',table);
+      while(i<lines.length&&lines[i].trim().startsWith('|')){const tr=add('tr',tbody);cells(lines[i++]).forEach(c=>inline(add('td',tr),c));}continue;
+    }
+    const item=line.match(list);if(item){
+      const ordered=!!item[2],ul=add(ordered?'ol':'ul',root);if(ordered)ul.start=Number(item[2]);
+      while(i<lines.length){const m=lines[i].match(list);if(!m||!!m[2]!==ordered)break;const li=add('li',ul),task=m[3].match(/^\[([ xX])\]\s+(.*)$/);if(task){li.className='md-task';const cb=add('input',li);cb.type='checkbox';cb.disabled=true;cb.checked=task[1].toLowerCase()==='x';inline(li,task[2]);}else inline(li,m[3]);i++;}continue;
+    }
+    if(/^\s*(?:---+|\*\*\*+)\s*$/.test(line)){add('hr',root);i++;continue;}
+    if(/^>\s?/.test(line)){const quote=add('blockquote',root);while(i<lines.length&&/^>\s?/.test(lines[i])){inline(add('p',quote),lines[i++].replace(/^>\s?/,''));}continue;}
+    const paragraph=add('p',root);inline(paragraph,line);i++;
+    while(i<lines.length&&lines[i].trim()&&!heading.test(lines[i])&&!list.test(lines[i])&&!fence.test(lines[i])&&!isTable(i)&&!/^>|^\s*---+\s*$/.test(lines[i])){paragraph.append(document.createElement('br'));inline(paragraph,lines[i++]);}
+  }return root;
+}
 function previewMarkdown(f,from){
   lastFocus=from||document.activeElement;
   document.getElementById('mpid').textContent='MD';
@@ -1912,11 +1967,11 @@ function previewMarkdown(f,from){
   const body=document.getElementById('mbody');
   body.replaceChildren();
   const toolbar=document.createElement('div');toolbar.className='md-toolbar';
-  const note=document.createElement('span');note.textContent='원문 미리보기 · 아래 내용을 확인한 후 다운로드하세요.';
+  const note=document.createElement('span');note.textContent='문서 미리보기 · 내용을 확인한 후 다운로드하세요.';
   const button=document.createElement('button');button.type='button';button.className='md-download';button.textContent='MD 파일 다운로드';button.onclick=()=>downloadFile(f);
   toolbar.append(note,button);
-  const pre=document.createElement('pre');pre.className='md-preview';pre.textContent=new TextDecoder('utf-8').decode(fileBytes(f));
-  body.append(toolbar,pre);body.scrollTop=0;
+  const article=renderMarkdown(new TextDecoder('utf-8').decode(fileBytes(f)));
+  body.append(toolbar,article);body.scrollTop=0;
   document.getElementById('modal').classList.add('on');
   document.getElementById('mclose').focus();
 }
