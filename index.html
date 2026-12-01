@@ -279,6 +279,10 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
   .slide{position:relative;opacity:1;visibility:visible;page-break-after:always;height:1080px}
   #progress,#pageno,#navbtns,#help{display:none}
 }
+#mbody .md-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0 16px;border-bottom:1px solid var(--gray-2);z-index:1}
+#mbody .md-download{border:0;border-radius:10px;background:var(--navy-700);color:white;font-size:16px;font-weight:700;padding:10px 18px}
+#mbody .md-download:hover,#mbody .md-download:focus-visible{background:var(--navy-950)}
+#mbody .md-preview{margin-top:16px;padding:20px;background:var(--paper);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font:inherit;line-height:1.75;text-wrap:initial}
 </style>
 </head>
 <body>
@@ -574,11 +578,11 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
         <div class="box-title" style="margin-bottom:0"><svg width="22" height="22"><use href="#i-download"/></svg>시작 파일 내려받기</div>
         <div class="files">
           <button class="dl" data-dl="txt_readme"><svg><use href="#i-download"/></svg><span><b>먼저읽어주세요.txt</b><small>자료 이용 순서</small></span><span class="ext m">TXT</span></button>
-          <button class="dl" data-dl="md_00"><svg><use href="#i-download"/></svg><span><b>00_시작안내.md</b><small>실습 순서 · 미지원 경로</small></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_00"><svg><use href="#i-doc"/></svg><span><b>00_시작안내.md</b><small>실습 순서 · 미지원 경로</small></span><span class="ext m">MD</span></button>
           <button class="dl" data-dl="csv01"><svg><use href="#i-download"/></svg><span><b>01_판매_점검용.csv</b><small>AI 업로드용</small></span><span class="ext">CSV</span></button>
           <button class="dl" data-dl="csv03"><svg><use href="#i-download"/></svg><span><b>03_월말재고.csv</b><small>AI 업로드용</small></span><span class="ext">CSV</span></button>
           <button class="dl" data-dl="csv04"><svg><use href="#i-download"/></svg><span><b>04_제품마스터.csv</b><small>AI 업로드용</small></span><span class="ext">CSV</span></button>
-          <button class="dl" data-dl="md_05"><svg><use href="#i-download"/></svg><span><b>05_업무기준과_운영메모.md</b><small>지침·메모</small></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_05"><svg><use href="#i-doc"/></svg><span><b>05_업무기준과_운영메모.md</b><small>지침·메모</small></span><span class="ext m">MD</span></button>
           <button class="dl" data-dl="zip_xlsx"><svg><use href="#i-download"/></svg><span><b>Excel 열람본 01·03·04</b><small>읽기 전용으로 보기</small></span><span class="ext x">XLSX</span></button>
         </div>
         <div class="done" style="padding:16px 20px"><h4><svg><use href="#i-circle-check"/></svg>완료 기준</h4><p>시작 파일을 찾았고, 02 정제본은 <b>나중에</b> 쓴다는 것을 안다.</p></div>
@@ -653,8 +657,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
       <div class="side col" style="gap:16px">
         <div class="box-title" style="margin-bottom:0"><svg width="22" height="22"><use href="#i-download"/></svg>사용 파일</div>
         <div class="files">
-          <button class="dl" data-dl="md_05"><svg><use href="#i-download"/></svg><span><b>05_업무기준과_운영메모.md</b><small>첨부할 자료</small></span><span class="ext m">MD</span></button>
-          <button class="dl" data-dl="md_06"><svg><use href="#i-download"/></svg><span><b>06_실습프롬프트.md</b><small>프롬프트 01~08 원문</small></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_05"><svg><use href="#i-doc"/></svg><span><b>05_업무기준과_운영메모.md</b><small>첨부할 자료</small></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_06"><svg><use href="#i-doc"/></svg><span><b>06_실습프롬프트.md</b><small>프롬프트 01~08 원문</small></span><span class="ext m">MD</span></button>
         </div>
         <div class="pops"><button class="pop amber" data-pop="P03"><svg><use href="#i-copy"/></svg>프롬프트 02 복사 · 확인 항목</button></div>
         <div class="done"><h4><svg><use href="#i-circle-check"/></svg>완료 기준</h4>
@@ -771,7 +775,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
       <div class="card flat" style="width:520px;flex:none;padding:18px 22px">
         <div class="box-title" style="margin-bottom:6px"><svg width="20" height="20"><use href="#i-pencil"/></svg>지금 해 볼 일</div>
         <p style="font-size:20px;line-height:1.5;color:var(--ink)">CSV를 열어 <b>기준월·SKU·수량·단위</b> 열을 찾으세요.</p>
-        <div class="pops" style="margin-top:10px"><button class="pop" data-pop="P05"><svg><use href="#i-book"/></svg>열 이름·용어 사전</button><button class="pop" data-dl="md_09" style="background:var(--gray-1)"><svg><use href="#i-download"/></svg>데이터설명서</button></div>
+        <div class="pops" style="margin-top:10px"><button class="pop" data-pop="P05"><svg><use href="#i-book"/></svg>열 이름·용어 사전</button><button class="pop" data-dl="md_09" style="background:var(--gray-1)"><svg><use href="#i-doc"/></svg>데이터설명서</button></div>
       </div>
       <div class="done" style="width:430px;flex:none;padding:16px 20px"><h4><svg><use href="#i-circle-check"/></svg>완료 기준</h4><p style="font-size:19px">판매와 재고의 한 행이 다르고, 채널별 재고는 없다는 점을 확인했다.</p></div>
     </div>
@@ -860,6 +864,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
         <div class="files">
           <button class="dl" data-dl="csv02"><svg><use href="#i-download"/></svg><span><b>02_판매_정제본.csv</b><small>이제부터 본 분석용</small></span><span class="ext">CSV</span></button>
           <button class="dl" data-dl="xlsx02"><svg><use href="#i-download"/></svg><span><b>02_판매_정제본.xlsx</b><small>열람용</small></span><span class="ext x">XLSX</span></button>
+          <button class="dl" data-dl="md_05"><svg><use href="#i-doc"/></svg><span><b>05_업무기준과_운영메모.md</b><small>내용 미리보기 · 다운로드</small></span><span class="ext m">MD</span></button>
         </div>
         <div class="pops"><button class="pop" data-pop="P07"><svg><use href="#i-info"/></svg>정제본 전환 확인 · 전월 0이면?</button><button class="pop" data-pop="P01"><svg><use href="#i-folder"/></svg>파일 지도</button></div>
         <div class="done" style="padding:14px 20px"><h4><svg><use href="#i-circle-check"/></svg>완료 기준</h4><p>판매 원본이 <b>02 하나</b>, 96행임을 확인했다.</p></div>
@@ -905,7 +910,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
           <button class="dl" data-dl="csv02"><svg><use href="#i-download"/></svg><span><b>02_판매_정제본.csv</b></span><span class="ext">CSV</span></button>
           <button class="dl" data-dl="csv03"><svg><use href="#i-download"/></svg><span><b>03_월말재고.csv</b></span><span class="ext">CSV</span></button>
           <button class="dl" data-dl="csv04"><svg><use href="#i-download"/></svg><span><b>04_제품마스터.csv</b></span><span class="ext">CSV</span></button>
-          <button class="dl" data-dl="md_06"><svg><use href="#i-download"/></svg><span><b>06_실습프롬프트.md</b></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_06"><svg><use href="#i-doc"/></svg><span><b>06_실습프롬프트.md</b></span><span class="ext m">MD</span></button>
         </div>
         <div class="pops"><button class="pop amber" data-pop="P08"><svg><use href="#i-copy"/></svg>프롬프트 01·04·05 · 나눠 요청하기</button></div>
         <div class="card flat" style="padding:16px 20px"><p style="font-size:20px;line-height:1.5;color:var(--ink)"><b>기록할 것:</b> 개선 전후 결과에서 달라진 점 한 가지</p></div>
@@ -1232,7 +1237,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
       <div class="side col" style="gap:14px">
         <div class="card flat" style="padding:18px 22px"><p style="font-size:21px;line-height:1.55;color:var(--ink)">08 점검체크리스트의 <b>수치·근거 항목</b>을 체크하고 틀린 곳을 고칩니다.</p></div>
         <div class="card navy" style="padding:20px 24px"><p style="font-size:20px;line-height:1.55">여기서 재고는 <b style="color:var(--amber-2)">전체 재고</b>입니다. 채널별 재고가 아닙니다.</p></div>
-        <div class="files"><button class="dl" data-dl="md_08"><svg><use href="#i-download"/></svg><span><b>08_점검체크리스트.md</b><small>수치·근거 점검</small></span><span class="ext m">MD</span></button></div>
+        <div class="files"><button class="dl" data-dl="md_08"><svg><use href="#i-doc"/></svg><span><b>08_점검체크리스트.md</b><small>수치·근거 점검</small></span><span class="ext m">MD</span></button></div>
         <div class="pops"><button class="pop" data-pop="P09"><svg><use href="#i-chart"/></svg>검증표</button><button class="pop" data-pop="P11"><svg><use href="#i-report"/></svg>보고 점검 항목</button></div>
         <div class="done" style="padding:14px 20px"><h4><svg><use href="#i-circle-check"/></svg>완료 기준</h4><p>공통 수치가 모두 일치하고, 가설·담당자·기한의 <b>‘확인 필요’ 표시가 유지</b>된다.</p></div>
         <p class="small">정리한 분석표와 보고서 초안은 모듈 4에서 다시 씁니다.</p>
@@ -1336,7 +1341,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
           <div class="step"><div class="n">3</div><div><h4>예외·사람 확인</h4><p>누락·중복·단위·전월 0·재고 결합·근거 대조</p></div></div>
         </div>
         <div class="files">
-          <button class="dl" data-dl="md_07"><svg><use href="#i-download"/></svg><span><b>07_SKILL_작성템플릿.md</b><small>수정해서 쓸 템플릿</small></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_07"><svg><use href="#i-doc"/></svg><span><b>07_SKILL_작성템플릿.md</b><small>수정해서 쓸 템플릿</small></span><span class="ext m">MD</span></button>
         </div>
         <div class="pops"><button class="pop amber" data-pop="P12"><svg><use href="#i-copy"/></svg>프롬프트 07 · 최소 작성 예시</button></div>
         <div class="done" style="padding:14px 20px"><h4><svg><use href="#i-circle-check"/></svg>완료 기준</h4><p style="font-size:19px">바꿀 항목·입력·순서·예외·출력·검증·사람 확인 지점이 들어간 초안을 보관했다. Skills 미지원이면 <b>절차 문서로 보관</b>해도 완료.</p></div>
@@ -1412,7 +1417,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;back
       </div>
       <div class="side col" style="gap:14px">
         <div class="files">
-          <button class="dl" data-dl="md_08"><svg><use href="#i-download"/></svg><span><b>08_점검체크리스트.md</b><small>체크리스트 + 나의 적용 계획</small></span><span class="ext m">MD</span></button>
+          <button class="dl" data-dl="md_08"><svg><use href="#i-doc"/></svg><span><b>08_점검체크리스트.md</b><small>체크리스트 + 나의 적용 계획</small></span><span class="ext m">MD</span></button>
           <button class="dl" data-dl="zip_all"><svg><use href="#i-download"/></svg><span><b>실습자료 전체 묶음</b><small>CSV·Excel·안내 문서</small></span><span class="ext">ZIP</span></button>
         </div>
         <div class="card flat" style="padding:18px 22px"><p style="font-size:20px;line-height:1.55;color:var(--ink)">오늘 만든 <b>지침 · 분석표 · 보고서 · 5장 구성안 · Skill 초안</b>이 저장되어 있는지 확인하세요.</p></div>
@@ -1893,12 +1898,33 @@ document.querySelectorAll('#matrix td.ck').forEach(td=>{td.style.cursor='pointer
   td.addEventListener('click',()=>{const on=td.classList.toggle('on');td.innerHTML=on?'<span style="display:inline-flex;width:34px;height:34px;border-radius:8px;background:var(--ok);color:#fff;align-items:center;justify-content:center;font-weight:800">✓</span>':'<span style="display:inline-block;width:34px;height:34px;border-radius:8px;border:2px solid var(--gray-2)"></span>';});});
 
 /* ---------- downloads ---------- */
+function fileBytes(f){
+  const bin=atob(f.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;
+}
+function downloadFile(f){
+  const url=URL.createObjectURL(new Blob([fileBytes(f)],{type:f.mime}));
+  const a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function previewMarkdown(f,from){
+  lastFocus=from||document.activeElement;
+  document.getElementById('mpid').textContent='MD';
+  document.getElementById('mtitle').textContent=f.name;
+  const body=document.getElementById('mbody');
+  body.replaceChildren();
+  const toolbar=document.createElement('div');toolbar.className='md-toolbar';
+  const note=document.createElement('span');note.textContent='원문 미리보기 · 아래 내용을 확인한 후 다운로드하세요.';
+  const button=document.createElement('button');button.type='button';button.className='md-download';button.textContent='MD 파일 다운로드';button.onclick=()=>downloadFile(f);
+  toolbar.append(note,button);
+  const pre=document.createElement('pre');pre.className='md-preview';pre.textContent=new TextDecoder('utf-8').decode(fileBytes(f));
+  body.append(toolbar,pre);body.scrollTop=0;
+  document.getElementById('modal').classList.add('on');
+  document.getElementById('mclose').focus();
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-dl]');if(!b)return;
   const f=FILES[b.dataset.dl];if(!f)return;
-  const bin=atob(f.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-  const url=URL.createObjectURL(new Blob([u],{type:f.mime}));
-  const a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  if(/\.md$/i.test(f.name)){previewMarkdown(f,b);return;}
+  downloadFile(f);
 });
 
 /* ---------- modal ---------- */
